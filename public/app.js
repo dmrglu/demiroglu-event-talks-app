@@ -60,9 +60,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Filter talks based on search input
     searchInput.addEventListener('input', (e) => {
         const searchTerm = e.target.value.toLowerCase();
-        const filteredTalks = allTalks.filter(talk => 
-            talk.categories.some(cat => cat.toLowerCase().includes(searchTerm))
-        );
+        const filteredTalks = allTalks.filter(talk => {
+            const inTitle = talk.title.toLowerCase().includes(searchTerm);
+            const inDescription = talk.description.toLowerCase().includes(searchTerm);
+            const inSpeakers = talk.speakers.some(s => s.toLowerCase().includes(searchTerm));
+            const inCategories = talk.categories.some(c => c.toLowerCase().includes(searchTerm));
+            
+            return inTitle || inDescription || inSpeakers || inCategories;
+        });
         renderSchedule(filteredTalks);
     });
 
